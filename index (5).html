@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tu Negocio | Menú y pedidos por WhatsApp</title>
+<meta name="description" content="Mira el menú y pide por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#1d2b1f; --platano:#f2c230; --crema:#fff8e1; --chile:#d7382b; --texto:#2a2a22;
+  --titulo:"Bricolage Grotesque",Georgia,serif; --cuerpo:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--cuerpo);background:var(--crema);color:var(--texto);line-height:1.5;padding-bottom:5rem}
+header{background:var(--verde);color:var(--crema);padding:3.5rem 1.25rem 3rem;text-align:left}
+.wrap{max-width:640px;margin:0 auto}
+h1{font-family:var(--titulo);font-weight:800;font-size:clamp(2.6rem,12vw,4.5rem);line-height:.95;color:var(--platano)}
+header p{margin-top:1rem;max-width:34ch;font-size:1.1rem}
+.horario{margin-top:1.25rem;font-size:.95rem;opacity:.85}
+main{padding:2rem 1.25rem}
+section{margin-bottom:2.5rem}
+h2{font-family:var(--titulo);font-size:1.7rem;color:var(--verde);border-bottom:3px solid var(--platano);padding-bottom:.35rem;margin-bottom:1rem}
+.item{display:flex;align-items:flex-end;gap:.5rem;padding:.6rem 0}
+.item .info{flex:0 1 auto}
+.item b{font-weight:600;font-size:1.05rem}
+.item small{display:block;color:#6a6a58}
+.item .linea{flex:1;border-bottom:2px dotted #c9bd8f;margin-bottom:.45rem;min-width:1rem}
+.item .precio{font-family:var(--titulo);font-weight:800;font-size:1.15rem}
+.item a.pedir{margin-left:.5rem;background:var(--verde);color:var(--crema);text-decoration:none;font-weight:600;font-size:.85rem;padding:.4rem .75rem;border-radius:999px;white-space:nowrap}
+.item a.pedir:hover,.item a.pedir:focus-visible{background:var(--chile)}
+.flotante{position:fixed;left:1rem;right:1rem;bottom:1rem;max-width:640px;margin:0 auto;background:var(--chile);color:#fff;text-align:center;text-decoration:none;font-weight:600;padding:.95rem;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+a:focus-visible{outline:3px solid var(--platano);outline-offset:2px}
+footer{text-align:center;font-size:.9rem;color:#6a6a58;padding:0 1.25rem 1rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1 id="nombre">Tu Negocio</h1>
+    <p id="lema">Comida hecha al momento. Pide por WhatsApp y te lo llevamos.</p>
+    <p class="horario" id="horario">Abierto de martes a domingo, 5:00 p. m. a 11:00 p. m.</p>
+  </div>
+</header>
+
+<main><div class="wrap" id="menu"></div></main>
+
+<footer id="pie">Entregas en tu zona. Pregunta por el costo del delivery.</footer>
+<a class="flotante" id="btnWhatsapp" href="#">Pedir por WhatsApp</a>
+
+<script>
+/* ===== EDITA SOLO ESTA PARTE ===== */
+const NEGOCIO = "Tu Negocio";
+const WHATSAPP = "58412XXXXXXX"; // código de país + número, sin + ni espacios
+const MENU = [
+  { categoria: "Hamburguesas", items: [
+    { nombre: "Clásica", detalle: "Carne, queso, lechuga y tomate", precio: 4 },
+    { nombre: "Doble carne", detalle: "Doble carne, queso y salsa de la casa", precio: 6 }
+  ]},
+  { categoria: "Patacones", items: [
+    { nombre: "Patacón de pollo", detalle: "Pollo desmechado, queso y salsa", precio: 5 },
+    { nombre: "Patacón mixto", detalle: "Carne, pollo y queso", precio: 6.5 }
+  ]},
+  { categoria: "Para acompañar", items: [
+    { nombre: "Tequeños (6 unidades)", detalle: "Con salsa de ajo", precio: 3 },
+    { nombre: "Papas fritas", detalle: "Porción grande", precio: 2.5 }
+  ]},
+  { categoria: "Bebidas", items: [
+    { nombre: "Refresco 1 L", detalle: "", precio: 2 },
+    { nombre: "Jugo natural", detalle: "Según la fruta del día", precio: 2 }
+  ]}
+];
+/* ================================== */
+
+const wa = t => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+const fmt = n => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+const menu = document.getElementById("menu");
+
+MENU.forEach(cat => {
+  const s = document.createElement("section");
+  s.innerHTML = `<h2>${cat.categoria}</h2>` + cat.items.map(i => `
+    <div class="item">
+      <div class="info"><b>${i.nombre}</b>${i.detalle ? `<small>${i.detalle}</small>` : ""}</div>
+      <span class="linea"></span>
+      <span class="precio">${fmt(i.precio)}</span>
+      <a class="pedir" href="${wa(`Hola ${NEGOCIO}, quiero pedir: ${i.nombre}`)}">Pedir</a>
+    </div>`).join("");
+  menu.appendChild(s);
+});
+
+document.getElementById("nombre").textContent = NEGOCIO;
+document.title = NEGOCIO + " | Menú y pedidos por WhatsApp";
+document.getElementById("btnWhatsapp").href = wa(`Hola ${NEGOCIO}, quiero hacer un pedido.`);
+</script>
+</body>
+</html>
